@@ -47,9 +47,9 @@ function LtexExtra:GetLtexClient()
 
     if not ltex_client then
         if vim.lsp.get_clients then
-            ltex_client = vim.lsp.get_clients({ name = 'ltex_plus' })[1]
+            ltex_client = vim.lsp.get_clients({ name = 'ltex-plus' })[1]
         else
-            ltex_client = vim.lsp.get_active_clients({ name = 'ltex_plus' })[1]
+            ltex_client = vim.lsp.get_active_clients({ name = 'ltex-plus' })[1]
         end
     end
 
@@ -105,7 +105,7 @@ function LtexExtra:ListenLtexAttach()
         group = LtexExtra.augroup_id,
         callback = function(args)
             local client = vim.lsp.get_client_by_id(args.data.client_id)
-            if client ~= nil and (client.name == "ltex" or client.name == "ltex_plus") then
+            if client ~= nil and (client.name == "ltex" or client.name == "ltex-plus") then
                 vim.defer_fn(function() LtexExtra:SetLtexClient(client) end, 1000)
                 LoggerBuilder.log.info(string.format("Client %d attached to ltex server", client.id))
             end
