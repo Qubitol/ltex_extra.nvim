@@ -39,17 +39,14 @@ end
 ---@return vim.lsp.Client|nil client Ltex client if found
 function LtexExtra:GetLtexClient()
     local ltex_client = nil
-    if vim.lsp.get_clients then
-        ltex_client = vim.lsp.get_clients({ name = 'ltex' })[1]
-    else
-        ltex_client = vim.lsp.get_active_clients({ name = 'ltex' })[1]
-    end
-
-    if not ltex_client then
+    for _, client_name in ipairs({'ltex', 'ltex_plus', 'ltex-plus' }) do
         if vim.lsp.get_clients then
-            ltex_client = vim.lsp.get_clients({ name = 'ltex-plus' })[1]
+            ltex_client = vim.lsp.get_clients({ name = client_name })[1]
         else
-            ltex_client = vim.lsp.get_active_clients({ name = 'ltex-plus' })[1]
+            ltex_client = vim.lsp.get_active_clients({ name = client_name })[1]
+        end
+        if ltex_client then
+            break
         end
     end
 
